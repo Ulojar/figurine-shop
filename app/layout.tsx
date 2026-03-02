@@ -1,18 +1,15 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
-
 export const metadata: Metadata = {
-  title: 'HeroFigures — Premium Collectibles',
-  description: 'Marvel & DC premium collectible figurines. Iron Man, Spider-Man, Batman and more.',
+  title: 'The Vault — Marvel & DC Collectibles',
+  description: 'Premium Marvel & DC collectible figurines. Limited editions. Ships to USA, Germany & UK.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body>{children}</body>
     </html>
   )
 }

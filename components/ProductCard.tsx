@@ -1,52 +1,64 @@
 'use client'
-import Image from 'next/image'
 import { Product } from '@/lib/products'
 import { useStore } from '@/lib/store'
 
-export default function ProductCard({ product }: { product: Product }) {
+const BADGE_COLORS: Record<string, string> = {
+  'LIMITED': '#D4A847',
+  'NEW': '#3B7FFF',
+  'IN STOCK': '#2A9D5C',
+  'SOLD OUT': '#7A7A8C',
+}
+
+export default function ProductCard({ product, featured = false }: { product: Product; featured?: boolean }) {
   const { addToCart, currency, formatPrice } = useStore()
 
+  const badge = product.badge?.toUpperCase() || 'IN STOCK'
+  const badgeColor = BADGE_COLORS[badge] || BADGE_COLORS['IN STOCK']
+
   return (
-    <div className="group bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-yellow-400/50 transition-all duration-300 hover:shadow-xl hover:shadow-yellow-400/10">
-      <div className="relative aspect-square overflow-hidden bg-gray-800">
-        <Image
+    <div className="product-card" style={{ minHeight: featured ? '480px' : '360px' }}>
+      {/* Image */}
+      <div className="relative w-full" style={{ height: featured ? '320px' : '220px', overflow: 'hidden', background: 'var(--bg)' }}>
+        <img
           src={product.image}
           alt={product.name}
-          fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover"
+          style={{ filter: featured ? 'drop-shadow(0 0 40px #3B7FFF88)' : undefined }}
         />
-        {product.badge && (
-          <span className="absolute top-3 left-3 bg-yellow-400 text-gray-900 text-xs font-bold px-2 py-1 rounded-full">
-            {product.badge}
-          </span>
-        )}
-        <span
-          className={`absolute top-3 right-3 text-xs font-semibold px-2 py-1 rounded-full ${
-            product.category === 'Marvel'
-              ? 'bg-red-600 text-white'
-              : 'bg-blue-700 text-white'
-          }`}
-        >
+        {/* Badge */}
+        <span className="absolute top-3 left-3 bebas px-2 py-1 text-sm"
+          style={{ background: badgeColor, color: '#fff', letterSpacing: '2px', borderRadius: '2px' }}>
+          {badge}
+        </span>
+        {/* Category */}
+        <span className="absolute top-3 right-3 text-xs font-semibold px-2 py-1"
+          style={{
+            background: product.category === 'Marvel' ? '#E63030' : '#1a3a8f',
+            color: '#fff', borderRadius: '2px'
+          }}>
           {product.category}
         </span>
       </div>
 
+      {/* Info */}
       <div className="p-4">
-        <h3 className="font-bold text-white text-lg mb-1">{product.name}</h3>
-        <p className="text-gray-400 text-sm mb-4 line-clamp-2">{product.description}</p>
-
+        <h3 className="bebas mb-1" style={{ fontSize: featured ? '28px' : '22px', letterSpacing: '1px' }}>
+          {product.name}
+        </h3>
+        <p className="text-sm mb-3" style={{ color: 'var(--muted)', lineHeight: '1.5' }}>
+          {product.description}
+        </p>
         <div className="flex items-center justify-between">
-          <span className="text-2xl font-bold text-yellow-400">
+          <span className="text-xl font-bold" style={{ color: 'var(--cta)' }}>
             {formatPrice(product.prices[currency])}
           </span>
-          <button
-            onClick={() => addToCart(product)}
-            className="bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-semibold px-4 py-2 rounded-xl transition-colors text-sm"
-          >
-            Add to Cart
-          </button>
         </div>
       </div>
+
+      {/* Slide-up Add Button */}
+      <button className="add-btn" onClick={() => addToCart(product)}>
+        ADD TO VAULT
+      </button>
     </div>
   )
 }

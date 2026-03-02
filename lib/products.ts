@@ -24,7 +24,7 @@ export const products: Product[] = [
     image: 'https://picsum.photos/seed/ironman/400/400',
     prices: { USD: 89.99, EUR: 82.99, GBP: 71.99 },
     category: 'Marvel',
-    badge: 'Bestseller',
+    badge: 'Limited',
   },
   {
     id: 'spider-man-classic',
@@ -42,6 +42,7 @@ export const products: Product[] = [
     prices: { USD: 74.99, EUR: 68.99, GBP: 59.99 },
     category: 'DC',
     badge: 'New',
+
   },
   {
     id: 'thor-ragnarok',
